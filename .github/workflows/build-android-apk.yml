@@ -81,15 +81,15 @@ jobs:
 
       - name: Decode Release Keystore
         run: |
-          echo "${{ secrets.XHYN_RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "${{ runner.temp }}/release.jks"
+          echo "${{ secrets.NOVA_RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "${{ runner.temp }}/release.jks"
 
       - name: Package release APK
         run: bash os/android/scripts/build_apk.sh release
         env:
-          XHYN_RELEASE_KEYSTORE: ${{ runner.temp }}/release.jks
-          XHYN_RELEASE_STORE_PASSWORD: ${{ secrets.XHYN_RELEASE_STORE_PASSWORD }}
-          XHYN_RELEASE_KEY_ALIAS: ${{ secrets.XHYN_RELEASE_KEY_ALIAS }}
-          XHYN_RELEASE_KEY_PASSWORD: ${{ secrets.XHYN_RELEASE_KEY_PASSWORD }}
+          NOVA_RELEASE_KEYSTORE: ${{ runner.temp }}/release.jks
+          NOVA_RELEASE_STORE_PASSWORD: ${{ secrets.NOVA_RELEASE_STORE_PASSWORD }}
+          NOVA_RELEASE_KEY_ALIAS: ${{ secrets.NOVA_RELEASE_KEY_ALIAS }}
+          NOVA_RELEASE_KEY_PASSWORD: ${{ secrets.NOVA_RELEASE_KEY_PASSWORD }}
 
       - name: Clean up Keystore
         if: always()
