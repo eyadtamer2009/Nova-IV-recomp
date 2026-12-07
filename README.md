@@ -1,7 +1,7 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src="os/android/app/src/main/res/drawable-nodpi/launcher_iv.png" width="260" alt="شعار XHYN IV">
+  <img src="os/android/app/src/main/res/drawable-nodpi/launcher_iv.png" width="260" alt="شعار Nova IV">
 </p>
 
 <h1 align="center">Nova IV</h1>
@@ -19,7 +19,7 @@
 
 ## الفرق بين هذا الفورك والمشروع الأصلي
 
-XHYN IV مبني على [LibertyRecompAndroid من vaduur](https://github.com/vaduur/LibertyRecompAndroid)، الذي ينقل [Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp) إلى أندرويد. يوفّر المشروع الأصلي بالفعل بيئة تشغيل اللعبة على أندرويد، والتثبيت، ودعم اللمس ووحدات التحكم، واستيراد التعريفات، وتحسينات الأداء.
+Nova IV استكمال لمشروع [XHYN IV](https://github.com/XHYN-PH/XHYN-IV-recomp) من XHYN-PH، المبني بدوره على [LibertyRecompAndroid من vaduur](https://github.com/vaduur/LibertyRecompAndroid)، الذي ينقل [Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp) إلى أندرويد. يوفّر المشروع الأصلي بالفعل بيئة تشغيل اللعبة على أندرويد، والتثبيت، ودعم اللمس ووحدات التحكم، واستيراد التعريفات، وتحسينات الأداء.
 
 يركّز هذا الفورك على جعل المزيد من التجربة قابلًا للتعديل من هاتفك مباشرة:
 
@@ -39,7 +39,7 @@ XHYN IV مبني على [LibertyRecompAndroid من vaduur](https://github.com/va
 2. افتح **ملفات اللعبة**، واختر نسخة قرص GTA IV وملف Title Update 8، ثم اضغط **تثبيت**.
 3. انتظر حتى ينتهي التثبيت، وارجع إلى القائمة الرئيسية، ثم اضغط **العب**.
 
-هل تحدّث؟ ثبّت النسخة الجديدة فوق تطبيق XHYN IV الموجود. خذ نسخة احتياطية من حفظاتك أولًا، فحذف التطبيق يحذف بياناته.
+هل تحدّث؟ ثبّت النسخة الجديدة فوق تطبيق Nova IV الموجود. خذ نسخة احتياطية من حفظاتك أولًا، فحذف التطبيق يحذف بياناته.
 
 تحتاج مساعدة أكثر؟ اقرأ [دليل التثبيت](docs/android/INSTALL.md) أو [دليل حل المشكلات](docs/android/TROUBLESHOOTING.md).
 
@@ -105,7 +105,7 @@ XHYN IV مبني على [LibertyRecompAndroid من vaduur](https://github.com/va
 - [OZORDI/LibertyRecomp](https://github.com/OZORDI/LibertyRecomp) و[ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) للمشروع الأساسي وبيئة التشغيل.
 - [prollynotzjay/LibertyRecompAndroidMaliVer](https://github.com/prollynotzjay/LibertyRecompAndroidMaliVer) لتخطيط اللمس والأيقونات المقتبسة. اطّلع على [حقوق رسومات اللمس](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/app/src/main/assets/TOUCH-NOTICE.txt).
 - SDL وMesa وlibadrenotools وبقية المساهمين في المشاريع الأصلية. اطّلع على [مصادر التعريفات وتراخيصها](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/native/DRIVERS.md).
-- **XHYN-PH** لتحسينات هذا الفورك على أندرويد وواجهته وإصداراته.
+- **XHYN-PH** صاحب [XHYN IV](https://github.com/XHYN-PH/XHYN-IV-recomp)، الذي بُني عليه هذا المشروع: تحسينات أندرويد والواجهة والإصدارات. وواصل **Nova** العمل عليه وعرّب التطبيق.
 
 [الشيفرة المصدرية](https://github.com/XHYN-PH/XHYN-IV-recomp/tree/xhyn/r2-test12) · [README المشروع الأصلي](README_UPSTREAM.md) · [إشعارات الرسومات](docs/android/ARTWORK.md)
 
