@@ -9,7 +9,7 @@
 <p align="center">لعبة Grand Theft Auto IV على أندرويد.</p>
 
 <p align="center">
-  <a href="https://github.com/eyadtamer2009/Nova-IV-recomp/releases/download/0.0.8.5-V1/Nova_IV_TEST.apk"><strong>تحميل APK</strong></a> ·
+  <a href="https://github.com/eyadtamer2009/Nova-IV-recomp/releases/download/0.0.8.5-V1/Gta.IV_V1.apk"><strong>تحميل APK</strong></a> ·
   <a href="https://github.com/eyadtamer2009/Nova-IV-recomp/releases/tag/0.0.8.5-V1">الجديد في هذا الإصدار</a>
 </p>
 
