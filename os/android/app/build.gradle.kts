@@ -37,13 +37,13 @@ android {
 
     sourceSets["main"].java.srcDirs("src/main/java", sdlJavaDir)
 
-    val releaseStore = System.getenv("XHYN_RELEASE_KEYSTORE")
+        val releaseStore = System.getenv("NOVA_RELEASE_KEYSTORE")
     if (!releaseStore.isNullOrBlank()) {
-        signingConfigs.create("xhynRelease") {
+        signingConfigs.create("novaRelease") {
             storeFile = file(releaseStore)
-            storePassword = System.getenv("XHYN_RELEASE_STORE_PASSWORD")
-            keyAlias = System.getenv("XHYN_RELEASE_KEY_ALIAS") ?: "xhyn"
-            keyPassword = System.getenv("XHYN_RELEASE_KEY_PASSWORD")
+            storePassword = System.getenv("NOVA_RELEASE_STORE_PASSWORD")
+            keyAlias = System.getenv("NOVA_RELEASE_KEY_ALIAS") ?: "nova"
+            keyPassword = System.getenv("NOVA_RELEASE_KEY_PASSWORD")
         }
     }
 
@@ -56,7 +56,7 @@ android {
         release {
             isMinifyEnabled = false
             if (!releaseStore.isNullOrBlank()) {
-                signingConfig = signingConfigs.getByName("xhynRelease")
+                signingConfig = signingConfigs.getByName("novaRelease")
             }
         }
     }
