@@ -32,6 +32,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Decode and verify Release Keystore
+        run: |
+          echo "${{ secrets.NOVA_RELEASE_KEYSTORE_BASE64 }}" | tr -d ' \n\r' | base64 -d > "${{ runner.temp }}/release.jks"
+          keytool -list -keystore "${{ runner.temp }}/release.jks" -storepass "${{ secrets.NOVA_RELEASE_STORE_PASSWORD }}" -alias "${{ secrets.NOVA_RELEASE_KEY_ALIAS }}"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -78,10 +83,6 @@ jobs:
         env:
           CMAKE_C_COMPILER_LAUNCHER: ccache
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
-
-      - name: Decode Release Keystore
-        run: |
-          echo "${{ secrets.NOVA_RELEASE_KEYSTORE_BASE64 }}" | base64 -d > "${{ runner.temp }}/release.jks"
 
       - name: Package release APK
         run: bash os/android/scripts/build_apk.sh release
