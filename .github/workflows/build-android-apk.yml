@@ -43,8 +43,8 @@ jobs:
       - name: Install ccache
         run: sudo apt-get update && sudo apt-get install -y ccache
 
-      - name: Cache ccache
-        uses: actions/cache@v4
+      - name: Restore ccache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ccache
           key: ${{ runner.os }}-ccache-android-${{ github.ref_name }}-${{ github.sha }}
@@ -62,6 +62,10 @@ jobs:
 
       - name: Prepare pinned dependencies
         run: python3 tools/setup_repo.py --jobs 4
+
+      - name: Compile Android Java sources
+        working-directory: os/android
+        run: ./gradlew :app:compileDebugJavaWithJavac
 
       - name: Build Android Vulkan driver proxy
         run: ANDROID_NDK="$ANDROID_HOME/ndk/29.0.14206865" bash os/android/scripts/build_driver_proxy.sh
@@ -86,3 +90,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+
+      - name: Save ccache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ccache
+          key: ${{ runner.os }}-ccache-android-${{ github.ref_name }}-${{ github.sha }}
