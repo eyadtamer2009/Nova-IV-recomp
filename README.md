@@ -35,7 +35,7 @@ Nova IV استكمال لمشروع [XHYN IV](https://github.com/XHYN-PH/XHYN-IV
 
 ## ابدأ من هنا
 
-1. [حمّل APK](https://github.com/XHYN-PH/XHYN-IV-recomp/releases/download/0.5.9.3-xhyn-r2-test12/XHYN-IV-0.5.9.3-xhyn-r2-test12.apk) وثبّته على هاتفك.
+1. [حمّل APK](https://github.com/eyadtamer2009/Nova-IV-recomp/releases/download/0.0.8.5-V1/Gta.IV_V1.apk) وثبّته على هاتفك.
 2. افتح **ملفات اللعبة**، واختر نسخة قرص GTA IV وملف Title Update 8، ثم اضغط **تثبيت**.
 3. انتظر حتى ينتهي التثبيت، وارجع إلى القائمة الرئيسية، ثم اضغط **العب**.
 
@@ -66,7 +66,7 @@ Nova IV استكمال لمشروع [XHYN IV](https://github.com/XHYN-PH/XHYN-IV
 - نسخ احتياطي للحفظ، وإدارة كل خانة حفظ على حدة، و[تعديلات ملفات البيانات](docs/MOD_SUPPORT.md) المتوافقة.
 - تعريفات مضمّنة، منها **ESMERINGHOY** لأجهزة Adreno 7xx/8xx المتوافقة، مع إمكانية استيراد تعريف.
 
-اطّلع على [ملاحظات الإصدار](https://github.com/XHYN-PH/XHYN-IV-recomp/releases/tag/0.5.9.3-xhyn-r2-test12) للقائمة الكاملة بالتغييرات.
+اطّلع على [ملاحظات الإصدار](https://github.com/eyadtamer2009/Nova-IV-recomp/releases/tag/0.0.8.5-V1) للقائمة الكاملة بالتغييرات.
 
 ## أين أجد إعداداتي؟
 
@@ -103,11 +103,11 @@ Nova IV استكمال لمشروع [XHYN IV](https://github.com/XHYN-PH/XHYN-IV
 
 - [vaduur/LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid) للأساس الخاص بأندرويد.
 - [OZORDI/LibertyRecomp](https://github.com/OZORDI/LibertyRecomp) و[ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) للمشروع الأساسي وبيئة التشغيل.
-- [prollynotzjay/LibertyRecompAndroidMaliVer](https://github.com/prollynotzjay/LibertyRecompAndroidMaliVer) لتخطيط اللمس والأيقونات المقتبسة. اطّلع على [حقوق رسومات اللمس](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/app/src/main/assets/TOUCH-NOTICE.txt).
-- SDL وMesa وlibadrenotools وبقية المساهمين في المشاريع الأصلية. اطّلع على [مصادر التعريفات وتراخيصها](https://github.com/XHYN-PH/XHYN-IV-recomp/blob/xhyn/r2-test12/os/android/native/DRIVERS.md).
+- [prollynotzjay/LibertyRecompAndroidMaliVer](https://github.com/prollynotzjay/LibertyRecompAndroidMaliVer) لتخطيط اللمس والأيقونات المقتبسة. اطّلع على [حقوق رسومات اللمس](os/android/app/src/main/assets/TOUCH-NOTICE.txt).
+- SDL وMesa وlibadrenotools وبقية المساهمين في المشاريع الأصلية. اطّلع على [مصادر التعريفات وتراخيصها](os/android/native/DRIVERS.md).
 - **XHYN-PH** صاحب [XHYN IV](https://github.com/XHYN-PH/XHYN-IV-recomp)، الذي بُني عليه هذا المشروع: تحسينات أندرويد والواجهة والإصدارات. وواصل **Nova** العمل عليه وعرّب التطبيق.
 
-[الشيفرة المصدرية](https://github.com/XHYN-PH/XHYN-IV-recomp/tree/xhyn/r2-test12) · [README المشروع الأصلي](README_UPSTREAM.md) · [إشعارات الرسومات](docs/android/ARTWORK.md)
+[الشيفرة المصدرية](https://github.com/eyadtamer2009/Nova-IV-recomp) · [README المشروع الأصلي](README_UPSTREAM.md) · [إشعارات الرسومات](docs/android/ARTWORK.md)
 
 الشيفرة المصدرية موزّعة بموجب [رخصة GNU GPL الإصدار 3](COPYING). وتحتفظ المكوّنات الخارجية بتراخيصها وحقوقها. الرسومات والعلامات التجارية مملوكة لأصحابها. هذا المشروع غير رسمي وغير تابع لشركتي Rockstar Games أو Take-Two Interactive.
 
