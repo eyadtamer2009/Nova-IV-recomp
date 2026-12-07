@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">جي تي إيه 4</string>
+    <string name="app_name">Nova IV</string>
     <string-array name="launcher_arabic">
         <item>مدينة الحرية بانتظارك</item>
-        <item>جي تي إيه: 4</item>
+        <item>GTA: IV</item>
         <item>جارٍ التحقق من ملفات اللعبة…</item>
         <item>إجراءات إضافية</item>
         <item>العب</item>
@@ -665,5 +665,9 @@
         <item>الانتقال إلى الظهيرة</item>
         <item>الانتقال إلى المساء</item>
         <item>الانتقال إلى منتصف الليل</item>
+        <item>اللغة</item>
+        <item>تلقائي</item>
+        <item>العربية</item>
+        <item>English</item>
     </string-array>
 </resources>

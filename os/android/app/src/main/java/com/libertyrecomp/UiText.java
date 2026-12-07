@@ -13,6 +13,8 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 final class UiText {
+    private static final String LANGUAGE_PREFERENCE = "language";
+    private static final String SYSTEM_LANGUAGE = "system";
     private static final class Catalog {
         final Map<String,String> translations;
         final Pattern phrases;
@@ -21,6 +23,7 @@ final class UiText {
     private static volatile Catalog arabicCatalog;
 
     static String translate(Context context, String value) {
+        if ("Nova IV".equals(value) || "GTA: IV".equals(value) || "GTA:IV".equals(value)) return value;
         Configuration configuration = context.getResources().getConfiguration();
         Locale locale = configuration.getLocales().isEmpty()
                 ? Locale.getDefault() : configuration.getLocales().get(0);
@@ -64,6 +67,33 @@ final class UiText {
         }
         matcher.appendTail(translated);
         return translated.toString();
+    }
+
+    static Context localizedContext(Context base) {
+        String language = language(base);
+        if (SYSTEM_LANGUAGE.equals(language)) return base;
+        Locale locale = Locale.forLanguageTag(language);
+        Configuration configuration = new Configuration(base.getResources().getConfiguration());
+        configuration.setLocale(locale);
+        configuration.setLayoutDirection(locale);
+        return base.createConfigurationContext(configuration);
+    }
+
+    static String language(Context context) {
+        String language = context.getSharedPreferences("interface", Context.MODE_PRIVATE)
+                .getString(LANGUAGE_PREFERENCE, SYSTEM_LANGUAGE);
+        return SYSTEM_LANGUAGE.equals(language) || "ar".equals(language) || "en".equals(language)
+                ? language : SYSTEM_LANGUAGE;
+    }
+
+    static boolean setLanguage(Context context, String language) {
+        if (!SYSTEM_LANGUAGE.equals(language) && !"ar".equals(language) && !"en".equals(language)) {
+            throw new IllegalArgumentException("Unsupported launcher language: " + language);
+        }
+        if (language.equals(language(context))) return false;
+        context.getSharedPreferences("interface", Context.MODE_PRIVATE).edit()
+                .putString(LANGUAGE_PREFERENCE, language).apply();
+        return true;
     }
 
     static void toast(Context context, String message, int duration) {

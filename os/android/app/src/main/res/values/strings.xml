@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GTA:IV</string>
+    <string name="app_name">Nova IV</string>
     <string-array name="launcher_english">
         <item>LIBERTY CITY IS WAITING</item>
-        <item>GTA:IV</item>
+        <item>GTA: IV</item>
         <item>Checking game files…</item>
         <item>More actions</item>
         <item>Play</item>
@@ -665,10 +665,14 @@
         <item>Advance to noon</item>
         <item>Advance to evening</item>
         <item>Advance to midnight</item>
+        <item>Language</item>
+        <item>System</item>
+        <item>Arabic</item>
+        <item>English</item>
     </string-array>
     <string-array name="launcher_arabic">
         <item>مدينة الحرية بانتظارك</item>
-        <item>جي تي إيه: 4</item>
+        <item>GTA: IV</item>
         <item>جارٍ التحقق من ملفات اللعبة…</item>
         <item>إجراءات إضافية</item>
         <item>العب</item>
@@ -920,5 +924,9 @@
         <item>المقياس</item>
         <item>الشفافية (0–1)</item>
         <item>عنصر التحكم المحدد</item>
+        <item>اللغة</item>
+        <item>تلقائي</item>
+        <item>العربية</item>
+        <item>English</item>
     </string-array>
 </resources>

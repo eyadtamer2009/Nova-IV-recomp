@@ -1,6 +1,7 @@
 package com.libertyrecomp;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.graphics.*;
@@ -12,6 +13,8 @@ import java.util.*;
 
 /** Full-screen preview using gameplay geometry, icons and saved edits. */
 public final class TouchEditorActivity extends Activity {
+    @Override protected void attachBaseContext(Context base){super.attachBaseContext(UiText.localizedContext(base));}
+
     private boolean grid=true,snap=true,guides=true,iconOutline,hitAreas;private float snapStrength=1;
     private int gridSize=20;
     private final ArrayDeque<Map<String,float[]>> undo=new ArrayDeque<>(),redo=new ArrayDeque<>();

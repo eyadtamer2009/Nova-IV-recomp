@@ -51,6 +51,8 @@ import java.util.Locale;
  */
 public class LibertyActivity extends SDLActivity {
 
+    @Override protected void attachBaseContext(Context base){super.attachBaseContext(UiText.localizedContext(base));}
+
     private static final String TAG = "LibertyRecomp";
     private static final String RESOURCES = "Resources";
     private static final String RESOURCES_STAMP = ".stamp";
