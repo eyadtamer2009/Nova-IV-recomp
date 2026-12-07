@@ -32,8 +32,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install CMake and Ninja
         run: python -m pip install cmake==3.31.6 ninja
+
+      - name: Install ccache
+        run: sudo apt-get update && sudo apt-get install -y ccache
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ${{ runner.os }}-ccache-android-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-ccache-android-${{ github.ref_name }}-
+            ${{ runner.os }}-ccache-android-
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -48,9 +63,15 @@ jobs:
 
       - name: Build Android Vulkan driver proxy
         run: ANDROID_NDK="$ANDROID_HOME/ndk/29.0.14206865" bash os/android/scripts/build_driver_proxy.sh
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
 
       - name: Build Android native libraries and resources
         run: ANDROID_NDK="$ANDROID_HOME/ndk/29.0.14206865" STRIP=1 bash os/android/scripts/build_native.sh 2
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
 
       - name: Package debug APK
         run: bash os/android/scripts/build_apk.sh debug
