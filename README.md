@@ -9,8 +9,8 @@
 <p align="center">لعبة Grand Theft Auto IV على أندرويد.</p>
 
 <p align="center">
-  <a href="https://github.com/XHYN-PH/XHYN-IV-recomp/releases/download/0.5.9.3-xhyn-r2-test12/XHYN-IV-0.5.9.3-xhyn-r2-test12.apk"><strong>تحميل APK</strong></a> ·
-  <a href="https://github.com/XHYN-PH/XHYN-IV-recomp/releases/tag/0.5.9.3-xhyn-r2-test12">الجديد في هذا الإصدار</a>
+  <a href="https://github.com/eyadtamer2009/Nova-IV-recomp/releases/download/0.0.8.5-V1/Nova_IV_TEST.apk"><strong>تحميل APK</strong></a> ·
+  <a href="https://github.com/eyadtamer2009/Nova-IV-recomp/releases/tag/0.0.8.5-V1">الجديد في هذا الإصدار</a>
 </p>
 
 **الإصدار الحالي: 0.0.8.5** هذا إصدار تجريبي. الأداء ما زال يحتاج إلى تحسين، وستستمر التحسينات في التحديثات القادمة.
