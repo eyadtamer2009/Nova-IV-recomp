@@ -159,9 +159,9 @@ final class ModernUi {
         @Override public AlertDialog.Builder setTitle(CharSequence title){heading=UiText.translate(a,title==null?null:title.toString());return super.setTitle(heading);}
         @Override public AlertDialog.Builder setTitle(int title){return setTitle(a.getText(title));}
         @Override public AlertDialog.Builder setMessage(CharSequence message){return super.setMessage(UiText.translate(a,message==null?null:message.toString()));}
-        @Override public AlertDialog.Builder setPositiveButton(CharSequence text,OnClickListener listener){return super.setPositiveButton(UiText.translate(a,text==null?null:text.toString()),listener);}
-        @Override public AlertDialog.Builder setNegativeButton(CharSequence text,OnClickListener listener){return super.setNegativeButton(UiText.translate(a,text==null?null:text.toString()),listener);}
-        @Override public AlertDialog.Builder setNeutralButton(CharSequence text,OnClickListener listener){return super.setNeutralButton(UiText.translate(a,text==null?null:text.toString()),listener);}
+        @Override public AlertDialog.Builder setPositiveButton(CharSequence text,android.content.DialogInterface.OnClickListener listener){return super.setPositiveButton(UiText.translate(a,text==null?null:text.toString()),listener);}
+        @Override public AlertDialog.Builder setNegativeButton(CharSequence text,android.content.DialogInterface.OnClickListener listener){return super.setNegativeButton(UiText.translate(a,text==null?null:text.toString()),listener);}
+        @Override public AlertDialog.Builder setNeutralButton(CharSequence text,android.content.DialogInterface.OnClickListener listener){return super.setNeutralButton(UiText.translate(a,text==null?null:text.toString()),listener);}
         @Override public AlertDialog.Builder setItems(CharSequence[] items,android.content.DialogInterface.OnClickListener listener){CharSequence[] translated=new CharSequence[items.length];for(int i=0;i<items.length;i++)translated[i]=UiText.translate(a,items[i].toString());return super.setItems(translated,listener);}
         @Override public AlertDialog.Builder setItems(String[] items,android.content.DialogInterface.OnClickListener listener){CharSequence[] translated=new CharSequence[items.length];for(int i=0;i<items.length;i++)translated[i]=UiText.translate(a,items[i]);return super.setItems(translated,listener);}
         @Override public AlertDialog create(){
