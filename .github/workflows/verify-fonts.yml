@@ -1,0 +1,29 @@
+name: Verify Arabic Fonts Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check-and-build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Verify gta4_arabic_fonts CVar & header
+        shell: bash
+        run: |
+          echo "Checking for gta4_arabic_fonts..."
+          grep -rn "gta4_arabic_fonts" . || { echo "❌ gta4_arabic_fonts is not defined!"; exit 1; }
+          echo "Checking for rex/cvar.h include..."
+          grep -rn "rex/cvar.h" . || echo "⚠️ Warning: rex/cvar.h not explicitly found (might be included via another header)"
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
