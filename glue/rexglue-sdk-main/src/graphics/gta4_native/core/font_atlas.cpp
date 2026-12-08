@@ -12,6 +12,8 @@
 #include <rex/ui/image_decode.h>
 #include <xxhash.h>
 
+REXCVAR_DEFINE_BOOL(gta4_arabic_fonts, false, "GTA4", "Use Arabic RPF fonts");
+
 namespace rex::graphics::gta4_native::core {
 
 const char* VectorFontSetName(VectorFontSet set) {
