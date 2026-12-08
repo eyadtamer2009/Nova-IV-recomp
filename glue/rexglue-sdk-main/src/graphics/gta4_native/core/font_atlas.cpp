@@ -6,26 +6,33 @@
 #include <fstream>
 #include <memory>
 #include <mutex>
+#include <rex/cvar.h>
 #include <rex/filesystem.h>
 #include <rex/logging.h>
 #include <rex/ui/image_decode.h>
 #include <xxhash.h>
 
 namespace rex::graphics::gta4_native::core {
+
 const char* VectorFontSetName(VectorFontSet set) {
   switch (set) {
     case VectorFontSet::kGta4: return "gta4";
     case VectorFontSet::kTlad: return "tlad";
     case VectorFontSet::kTbogt: return "tbogt";
+    case VectorFontSet::kArabic: return "arabic";
   }
   return "unknown";
 }
+
 VectorFontSet SelectVectorFontSet(size_t index, uint64_t hash) {
+  REXLOG_INFO("native-fonts: select index={} identity={:016X}", index, hash);
+  if (REXCVAR_GET(gta4_arabic_fonts)) return VectorFontSet::kArabic;
   if (index == 1 && hash == 0xD319ABCEFD23508Dull) return VectorFontSet::kTbogt;
   if (index == 2 && hash == 0x57551F2730323DF3ull) return VectorFontSet::kTlad;
   if (index == 2 && hash == 0x6C569517F27F53D2ull) return VectorFontSet::kTbogt;
   return VectorFontSet::kGta4;
 }
+
 uint64_t StockFontIdentity(std::span<const uint8_t> bytes) {
   if (bytes.size() < kFontIdentityBytes) return 0;
   std::unique_ptr<XXH3_state_t, decltype(&XXH3_freeState)> state(XXH3_createState(), XXH3_freeState);
@@ -36,7 +43,13 @@ uint64_t StockFontIdentity(std::span<const uint8_t> bytes) {
   XXH3_64bits_update(state.get(), bytes.data(), kFontIdentityBytes - prefix.size());
   return XXH3_64bits_digest(state.get());
 }
+
 const VectorFontAtlas* FindVectorFontAtlas(VectorFontSet set, size_t atlas_index) {
+  // When Arabic fonts are active, return nullptr so the game loads the font from the RPF.
+  if (set == VectorFontSet::kArabic) {
+    return nullptr;
+  }
+
   static constexpr const char* files[3][3] = {
       {"font1.png", "font2.png", "font3.png"},
       {"tlad/font1.png", "tlad/font2.png", "tlad/font3.png"},
@@ -78,6 +91,7 @@ const VectorFontAtlas* FindVectorFontAtlas(VectorFontSet set, size_t atlas_index
   });
   return atlas.alpha.empty() ? nullptr : &atlas;
 }
+
 std::vector<std::vector<uint8_t>> FontCoverageMips(std::span<const uint8_t> alpha,
                                                  uint32_t extent, uint32_t levels) {
   if (!extent || !std::has_single_bit(extent) || extent > kFontAtlasExtent ||
@@ -98,4 +112,5 @@ std::vector<std::vector<uint8_t>> FontCoverageMips(std::span<const uint8_t> alph
   }
   return result;
 }
+
 }  // namespace rex::graphics::gta4_native::core
